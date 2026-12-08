@@ -1,0 +1,5 @@
+node_modules/
+.env
+dist/
+*.log
+ITUE301_SetA_Exam_Paper.pdf
