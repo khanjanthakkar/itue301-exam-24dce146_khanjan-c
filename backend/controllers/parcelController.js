@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const Parcel = require('../models/Parcel');
 const Hub = require('../models/Hub');
+const Customer = require('../models/Customer');
+const parcelEvents = require('../events/parcelEvents');
 
 const FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
 
@@ -31,6 +33,14 @@ async function bookParcel(req, res) {
     weightKg,
     serviceType,
     charge: calculateCharge(weightKg, serviceType),
+  });
+
+  // fire-and-forget: the 201 below does not wait for the notification
+  const customer = await Customer.findById(req.user.id).select('email').lean();
+  parcelEvents.emit('parcel-booked', {
+    trackingId: parcel.trackingId,
+    destinationCity: parcel.destinationCity,
+    email: customer ? customer.email : 'unknown',
   });
 
   res.status(201).json({ success: true, parcel });
