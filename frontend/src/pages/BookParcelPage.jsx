@@ -28,6 +28,7 @@ export default function BookParcelPage() {
 
   // derived during render, not stored in state
   const weight = parseFloat(weightKg);
+  const selectedHub = hubs.find((h) => h._id === originHubId);
   const estimate = weight > 0 ? Math.round((50 + 20 * weight) * (serviceType === 'express' ? 1.5 : 1)) : 0;
 
   async function handleSubmit(e) {
@@ -63,18 +64,21 @@ export default function BookParcelPage() {
     <div className="container">
       <div className="page-head">
         <div>
+          <div className="eyebrow">New shipment</div>
           <h1>Book a Parcel</h1>
           <p>Choose a pickup hub, enter the details and see your charge instantly.</p>
         </div>
       </div>
 
-      <form className="panel" onSubmit={handleSubmit}>
-        {error && <div className="msg msg-error">{error}</div>}
-        {bookedId && (
-          <div className="msg msg-success">
-            Parcel booked! Tracking ID: <span className="booked-id">{bookedId}</span>
-          </div>
-        )}
+      {error && <div className="msg msg-error">{error}</div>}
+      {bookedId && (
+        <div className="msg msg-success">
+          Parcel booked! Tracking ID: <span className="booked-id">{bookedId}</span>
+        </div>
+      )}
+
+      <form className="book-layout" onSubmit={handleSubmit}>
+        <div className="panel">
         <div className="book-grid">
           <div className="field">
             <label htmlFor="hub">Origin hub</label>
@@ -106,14 +110,23 @@ export default function BookParcelPage() {
             </select>
           </div>
         </div>
+        </div>
 
-        <div className="estimate">
-          <div>
+        <aside className="summary">
+          <h3>Booking summary</h3>
+          <div className="summary-row"><span>From</span><strong>{selectedHub ? selectedHub.city : '—'}</strong></div>
+          <div className="summary-row"><span>To</span><strong>{destinationCity || '—'}</strong></div>
+          <div className="summary-row"><span>Weight</span><strong>{weight > 0 ? `${weight} kg` : '—'}</strong></div>
+          <div className="summary-row"><span>Service</span><strong>{serviceType}</strong></div>
+
+          <div className="estimate">
             <span className="label">Estimated charge: </span>
             <span className="amount">₹{estimate}</span>
           </div>
-          <button className="btn" disabled={submitting}>{submitting ? 'Booking…' : 'Book parcel'}</button>
-        </div>
+
+          <button className="btn btn-accent" disabled={submitting}>{submitting ? 'Booking…' : 'Book parcel'}</button>
+          <div className="formula">(₹50 + ₹20 × kg) × 1.5 if express</div>
+        </aside>
       </form>
     </div>
   );

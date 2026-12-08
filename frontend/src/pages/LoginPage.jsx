@@ -45,7 +45,20 @@ export default function LoginPage() {
 
   return (
     <div className="auth-wrap">
-      <form className="panel auth-card" onSubmit={handleSubmit}>
+      <div className="auth-shell">
+      <aside className="auth-hero">
+        <div>
+          <h2>Ship it today.<br /><span>Track it live.</span></h2>
+          <p>Book parcels from your nearest hub and follow every step until they reach the door.</p>
+        </div>
+        <ul className="hero-steps">
+          <li><b>01</b> Pick a hub and destination</li>
+          <li><b>02</b> See your charge instantly</li>
+          <li><b>03</b> Track status in real time</li>
+        </ul>
+      </aside>
+
+      <form className="auth-card" onSubmit={handleSubmit}>
         <h1>{isRegister ? 'Create account' : 'Welcome back'}</h1>
         <p className="sub">{isRegister ? 'Book and track parcels in minutes.' : 'Sign in to book and track your parcels.'}</p>
 
@@ -84,6 +97,7 @@ export default function LoginPage() {
           </button>
         </p>
       </form>
+      </div>
     </div>
   );
 }

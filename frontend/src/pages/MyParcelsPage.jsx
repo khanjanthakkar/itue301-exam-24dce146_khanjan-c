@@ -69,6 +69,7 @@ export default function MyParcelsPage() {
     <div className="container">
       <div className="page-head">
         <div>
+          <div className="eyebrow">Shipments · {parcels.length}</div>
           <h1>My Parcels</h1>
           <p>Track everything you have booked with SwiftParcel.</p>
         </div>
@@ -89,7 +90,7 @@ export default function MyParcelsPage() {
       ) : error ? (
         <div className="msg msg-error">{error}</div>
       ) : visible.length === 0 ? (
-        <div className="panel state">No parcels to show.</div>
+        <div className="panel state"><div className="state-icon">📭</div>No parcels to show.</div>
       ) : (
         <div className="parcel-grid">
           {visible.map((p) => (

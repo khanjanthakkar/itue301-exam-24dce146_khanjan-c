@@ -16,7 +16,10 @@ export default function NavBar() {
   return (
     <header className="nav">
       <div className="nav-inner">
-        <Link to="/" className="brand">Swift<span>Parcel</span></Link>
+        <Link to="/" className="brand">
+          <span className="brand-mark">📦</span>
+          <div>Swift<span>Parcel</span></div>
+        </Link>
 
         {token && (
           <>
@@ -31,8 +34,11 @@ export default function NavBar() {
               )}
             </nav>
             <div className="nav-user">
-              <span>{customer?.name}</span>
-              <span className="role-tag">{role}</span>
+              <span className="avatar">{customer?.name?.charAt(0)}</span>
+              <div className="user-meta">
+                <span>{customer?.name}</span>
+                <span className="role-tag">{role}</span>
+              </div>
               <button className="btn btn-ghost" onClick={handleLogout}>Logout</button>
             </div>
           </>

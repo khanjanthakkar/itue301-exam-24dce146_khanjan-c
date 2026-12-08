@@ -24,7 +24,8 @@ export default function ParcelCard({ trackingId, destinationCity, weightKg, serv
         </div>
 
         <div className="pc-dest">
-          To {destinationCity}
+          <small>Deliver to</small>
+          {destinationCity}
           {serviceType === 'express' && <span className="tag-express">EXPRESS</span>}
         </div>
 
