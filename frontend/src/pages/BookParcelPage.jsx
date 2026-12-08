@@ -1,0 +1,80 @@
+import { useEffect, useState } from 'react';
+import { API_URL } from '../api';
+
+export default function BookParcelPage() {
+  const [hubs, setHubs] = useState([]);
+
+  // controlled inputs
+  const [originHubId, setOriginHubId] = useState('');
+  const [destinationCity, setDestinationCity] = useState('');
+  const [weightKg, setWeightKg] = useState('');
+  const [serviceType, setServiceType] = useState('standard');
+
+  useEffect(() => {
+    fetch(`${API_URL}/hubs`)
+      .then((res) => res.json())
+      .then((data) => setHubs(data.hubs || []))
+      .catch(() => setHubs([]));
+  }, []);
+
+  // derived during render, not stored in state
+  const weight = parseFloat(weightKg);
+  const estimate = weight > 0 ? Math.round((50 + 20 * weight) * (serviceType === 'express' ? 1.5 : 1)) : 0;
+
+  function handleSubmit(e) {
+    e.preventDefault();
+  }
+
+  return (
+    <div className="container">
+      <div className="page-head">
+        <div>
+          <h1>Book a Parcel</h1>
+          <p>Choose a pickup hub, enter the details and see your charge instantly.</p>
+        </div>
+      </div>
+
+      <form className="panel" onSubmit={handleSubmit}>
+        <div className="book-grid">
+          <div className="field">
+            <label htmlFor="hub">Origin hub</label>
+            <select id="hub" value={originHubId} onChange={(e) => setOriginHubId(e.target.value)} required>
+              <option value="">Select a hub</option>
+              {hubs.map((h) => (
+                <option key={h._id} value={h._id} disabled={!h.isOperational}>
+                  {h.name}, {h.city}{!h.isOperational ? ' (not operational)' : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="dest">Destination city</label>
+            <input id="dest" value={destinationCity} onChange={(e) => setDestinationCity(e.target.value)} placeholder="e.g. Surat" required />
+          </div>
+
+          <div className="field">
+            <label htmlFor="weight">Weight (kg)</label>
+            <input id="weight" type="number" min="0.1" max="30" step="0.1" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder="0.1 – 30" required />
+          </div>
+
+          <div className="field">
+            <label htmlFor="service">Service type</label>
+            <select id="service" value={serviceType} onChange={(e) => setServiceType(e.target.value)}>
+              <option value="standard">Standard</option>
+              <option value="express">Express (×1.5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="estimate">
+          <div>
+            <span className="label">Estimated charge: </span>
+            <span className="amount">₹{estimate}</span>
+          </div>
+          <button className="btn">Book parcel</button>
+        </div>
+      </form>
+    </div>
+  );
+}
