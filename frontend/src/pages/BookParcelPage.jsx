@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../api';
 
 export default function BookParcelPage() {
@@ -9,6 +11,13 @@ export default function BookParcelPage() {
   const [destinationCity, setDestinationCity] = useState('');
   const [weightKg, setWeightKg] = useState('');
   const [serviceType, setServiceType] = useState('standard');
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [bookedId, setBookedId] = useState('');
+
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch(`${API_URL}/hubs`)
@@ -21,8 +30,33 @@ export default function BookParcelPage() {
   const weight = parseFloat(weightKg);
   const estimate = weight > 0 ? Math.round((50 + 20 * weight) * (serviceType === 'express' ? 1.5 : 1)) : 0;
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError('');
+    setBookedId('');
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_URL}/parcels`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ originHubId, destinationCity, weightKg: weight, serviceType }),
+      });
+      const data = await res.json();
+      if (res.status === 401) {
+        logout();
+        navigate('/');
+        return;
+      }
+      if (!res.ok) throw new Error(data.errors?.join(', ') || data.message);
+
+      setBookedId(data.parcel.trackingId);
+      setDestinationCity('');
+      setWeightKg('');
+    } catch (err) {
+      setError(err.message || 'Booking failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -35,6 +69,12 @@ export default function BookParcelPage() {
       </div>
 
       <form className="panel" onSubmit={handleSubmit}>
+        {error && <div className="msg msg-error">{error}</div>}
+        {bookedId && (
+          <div className="msg msg-success">
+            Parcel booked! Tracking ID: <span className="booked-id">{bookedId}</span>
+          </div>
+        )}
         <div className="book-grid">
           <div className="field">
             <label htmlFor="hub">Origin hub</label>
@@ -72,7 +112,7 @@ export default function BookParcelPage() {
             <span className="label">Estimated charge: </span>
             <span className="amount">₹{estimate}</span>
           </div>
-          <button className="btn">Book parcel</button>
+          <button className="btn" disabled={submitting}>{submitting ? 'Booking…' : 'Book parcel'}</button>
         </div>
       </form>
     </div>

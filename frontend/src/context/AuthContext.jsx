@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useState } from 'react';
 import { API_URL } from '../api';
 
 const AuthContext = createContext(null);
@@ -24,10 +24,11 @@ export function AuthProvider({ children }) {
     return next;
   }
 
-  function logout() {
+  // stable reference so it can safely be used in useEffect dependencies
+  const logout = useCallback(() => {
     localStorage.removeItem('swiftparcel-auth');
     setAuth({ customer: null, token: null, role: null });
-  }
+  }, []);
 
   return (
     <AuthContext.Provider value={{ ...auth, login, logout }}>
