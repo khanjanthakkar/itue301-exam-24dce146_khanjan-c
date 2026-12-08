@@ -149,6 +149,18 @@ input:focus, select:focus { background: #fff; border-color: var(--ink); box-shad
 .pc-meta dd { margin: 3px 0 0; font-weight: 700; font-size: 0.95rem; text-transform: capitalize; }
 .pc-actions { display: flex; justify-content: flex-end; border-top: 1px dashed var(--line); padding-top: 14px; }
 
+/* ---------- agent table ---------- */
+.table-wrap { padding: 0; overflow-x: auto; }
+.agent-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.agent-table th { text-align: left; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: #faf8f4; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.agent-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.agent-table tbody tr:last-child td { border-bottom: none; }
+.agent-table tbody tr:hover { background: #fcfbf8; }
+.mono { font-family: var(--mono); font-weight: 700; font-size: 0.85rem; }
+.right { text-align: right; }
+.muted { color: var(--muted); }
+.btn-small { padding: 7px 14px; font-size: 0.8rem; text-transform: capitalize; }
+
 /* ---------- states ---------- */
 .state { text-align: center; padding: 56px 20px; color: var(--muted); }
 .state-icon { font-size: 2rem; margin-bottom: 8px; }

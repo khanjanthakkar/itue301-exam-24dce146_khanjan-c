@@ -55,6 +55,16 @@ async function myParcels(req, res) {
   res.status(200).json({ success: true, count: parcels.length, parcels });
 }
 
+// GET /api/v1/parcels  (agent) -> every parcel, newest first
+async function allParcels(req, res) {
+  const parcels = await Parcel.find()
+    .sort({ createdAt: -1 })
+    .populate('originHubId', 'name city')
+    .populate('customerId', 'name phone');
+
+  res.status(200).json({ success: true, count: parcels.length, parcels });
+}
+
 // PATCH /api/v1/parcels/:id/cancel  (owner only, only while 'booked')
 async function cancelParcel(req, res) {
   const parcel = await Parcel.findOne(findQuery(req.params.id));
@@ -100,4 +110,4 @@ async function updateStatus(req, res) {
   res.status(200).json({ success: true, parcel });
 }
 
-module.exports = { bookParcel, myParcels, cancelParcel, updateStatus, calculateCharge };
+module.exports = { bookParcel, myParcels, allParcels, cancelParcel, updateStatus, calculateCharge };

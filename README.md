@@ -58,6 +58,7 @@ npm run build             # production build (used for bundle-size evidence)
 | GET | `/api/v1/hubs` | Public | List hubs (cached, `X-Cache` header) |
 | PATCH | `/api/v1/hubs/:id` | Agent | Toggle `isOperational` (invalidates cache) |
 | POST | `/api/v1/parcels` | Customer | Book a parcel |
+| GET | `/api/v1/parcels` | Agent | All parcels for the Agent Panel (extra endpoint) |
 | GET | `/api/v1/parcels/my` | Customer | Logged-in customer's parcels, newest first |
 | PATCH | `/api/v1/parcels/:id/cancel` | Owner only | Cancel own parcel (only while `booked`) |
 | PATCH | `/api/v1/parcels/:id/status` | Agent | Move parcel to the next status (body `{ "status": "..." }`) |
